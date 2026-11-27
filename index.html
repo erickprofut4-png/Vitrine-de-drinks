@@ -1,0 +1,365 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitrine de Drinks - Coquetelaria Clássica para Eventos</title>
+    <!-- Tailwind CSS para layout moderno e responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* --- IDENTIDADE VISUAL: CLÁSSICO ENERGÉTICO --- */
+        :root {
+            --bg-dark: #0a192f;
+            --bg-card: #112240;
+            --accent-blue: #00bcd4;
+            --accent-glow: rgba(0, 188, 212, 0.45);
+            --text-light: #ffffff;
+            --text-gray: #ccd6f6;
+            --gold: #d4af37;
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+        }
+
+        .font-heading {
+            font-family: var(--font-heading);
+        }
+
+        /* Animação sutil no ícone da logo */
+        .logo-svg {
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+            animation: pulseGlow 2.4s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(0, 188, 212, 0.35));
+                transform: scale(1);
+            }
+            100% {
+                filter: drop-shadow(0 0 15px rgba(0, 188, 212, 0.9));
+                transform: scale(1.04);
+            }
+        }
+
+        /* Botão principal em degradê azul piscina */
+        .cta-button {
+            background: linear-gradient(90deg, #00bcd4, #26c6da);
+            color: #0a192f;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px var(--accent-glow);
+        }
+
+        /* Ícones nativos de data e hora visíveis no fundo escuro */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#00bcd4] selection:text-[#0a192f]">
+
+    <!-- CABEÇALHO FIXO -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#0a192f]/95 backdrop-blur-md border-b border-[#d4af37]/30 px-4 sm:px-8 py-3.5">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <a href="#inicio" class="flex items-center gap-3">
+                <svg class="logo-svg w-11 h-11 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="30" stroke="#d4af37" stroke-width="1.5" stroke-opacity="0.75"/>
+                    <path d="M16 18H48L32 36L16 18Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M21 23H43L32 35L21 23Z" fill="#00bcd4" fill-opacity="0.9"/>
+                    <path d="M23 26Q28 23.5 32 26T41 26" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                    <path d="M11 27H14L15.5 24L17.5 30L19 27H21" stroke="#00bcd4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M43 27H45L46.5 24L48.5 30L50 27H53" stroke="#00bcd4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="32" y1="36" x2="32" y2="50" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="23" y1="50" x2="41" y2="50" stroke="#00bcd4" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    <h1 class="font-heading text-xl sm:text-2xl font-bold tracking-wider text-white leading-none">Vitrine</h1>
+                    <p class="text-[11px] font-bold tracking-[0.26em] text-[#00bcd4] uppercase mt-1">DE DRINKS</p>
+                </div>
+            </a>
+
+            <nav>
+                <ul class="flex items-center gap-4 sm:gap-7 text-sm font-medium text-white">
+                    <li><a href="#inicio" class="hover:text-[#00bcd4] transition-colors">Início</a></li>
+                    <li><a href="#como-funciona" class="hidden sm:inline hover:text-[#00bcd4] transition-colors">Como Funciona</a></li>
+                    <li>
+                        <a href="#agendar" class="px-4 py-2 rounded-full border border-[#00bcd4]/70 text-[#00bcd4] hover:bg-[#00bcd4] hover:text-[#0a192f] transition-all font-semibold">
+                            Reservar Horário
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- SEÇÃO PRINCIPAL (HERO) -->
+    <section id="inicio" class="min-h-[86vh] flex flex-col justify-center items-center text-center px-5 pt-28 pb-16" style="background: radial-gradient(circle at 50% 30%, #15315b 0%, #0a192f 75%);">
+        <div class="inline-block border border-[#00bcd4] text-[#00bcd4] bg-[#00bcd4]/10 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-6">
+            Coquetelaria Clássica &bull; Energia &bull; Elegância
+        </div>
+
+        <h2 class="font-heading text-4xl sm:text-5xl md:text-6xl font-bold text-white max-w-3xl leading-tight mb-6">
+            Drinks Clássicos com <span class="text-[#00bcd4]">Energia</span> para o seu Evento
+        </h2>
+
+        <p class="text-base sm:text-lg text-[#ccd6f6] max-w-2xl mb-8 leading-relaxed">
+            Levamos a estrutura completa de bar profissional até a sua festa: bartenders experientes, apresentação impecável e cardápio disponível no local para seus convidados escolherem na hora.
+        </p>
+
+        <!-- Selo da Regra Única de 4 Horas -->
+        <div class="inline-flex items-center gap-2.5 bg-[#112240] border border-[#d4af37]/60 text-[#d4af37] px-5 py-3 rounded-full text-xs sm:text-sm font-bold tracking-wide mb-10 shadow-lg">
+            <span>⏱️</span>
+            <span>ATENDIMENTO EXCLUSIVO DE 4 HORAS FIXAS DE EVENTO (NADA MAIS, NADA MENOS)</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto justify-center">
+            <a href="#agendar" class="cta-button w-full sm:w-auto px-8 py-4 rounded-full font-bold text-sm sm:text-base uppercase tracking-wider shadow-lg text-center">
+                Escolher Horário da Festa
+            </a>
+            <a href="https://api.whatsapp.com/send?phone=5591981036649&text=Ol%C3%A1%20Vitrine%20de%20Drinks!%20Gostaria%20de%20verificar%20disponibilidade%20para%20um%20evento%20de%204%20horas%20fixas."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="w-full sm:w-auto px-8 py-4 rounded-full font-semibold text-sm sm:text-base border border-white/25 text-white hover:border-[#00bcd4] hover:text-[#00bcd4] transition-all text-center">
+                Falar no WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+    <section id="como-funciona" class="py-16 px-5 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-[#112240] p-7 rounded-2xl border border-white/10 text-center">
+                <div class="text-4xl mb-4">🍸</div>
+                <h3 class="font-heading text-xl font-bold text-white mb-2">Coquetelaria Clássica</h3>
+                <p class="text-sm text-[#ccd6f6] leading-relaxed">
+                    Preparo artesanal com técnica, insumos selecionados e visual marcante para elevar o nível do seu evento.
+                </p>
+            </div>
+
+            <div class="bg-[#112240] p-7 rounded-2xl border border-[#00bcd4]/40 text-center shadow-lg">
+                <div class="text-4xl mb-4">⏱️</div>
+                <h3 class="font-heading text-xl font-bold text-[#00bcd4] mb-2">4 Horas Fixas</h3>
+                <p class="text-sm text-[#ccd6f6] leading-relaxed">
+                    Trabalhamos exclusivamente com 4 horas fixas de evento — nada mais, nada menos — garantindo energia máxima do início ao fim.
+                </p>
+            </div>
+
+            <div class="bg-[#112240] p-7 rounded-2xl border border-white/10 text-center">
+                <div class="text-4xl mb-4">📋</div>
+                <h3 class="font-heading text-xl font-bold text-white mb-2">Cardápio no Local</h3>
+                <p class="text-sm text-[#ccd6f6] leading-relaxed">
+                    No dia da festa, disponibilizamos nosso cardápio diretamente no bar para que cada convidado olhe e faça o pedido na hora.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE AVISO E CONFIRMAÇÃO DE HORÁRIO -->
+    <section id="agendar" class="py-20 px-5 bg-[#071222]">
+        <div class="max-w-2xl mx-auto">
+            <div class="bg-[#112240] p-7 sm:p-12 rounded-3xl border border-[#00bcd4]/40 shadow-2xl text-center">
+                <!-- Destaque de Aviso -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/60 text-[#d4af37] text-xs font-bold uppercase tracking-widest mb-5">
+                    <span>⚠️</span>
+                    <span>Regra Única de Atendimento</span>
+                </div>
+
+                <h3 class="font-heading text-3xl sm:text-4xl font-bold text-white mb-4">
+                    Atendimento Exclusivo de <span class="text-[#00bcd4]">4 Horas Fixas</span>
+                </h3>
+
+                <p class="text-[#ccd6f6] text-base sm:text-lg leading-relaxed mb-8">
+                    A <strong class="text-white">Vitrine de Drinks</strong> trabalha <strong class="text-[#00bcd4]">exclusivamente com 4 horas fixas de evento (nada mais, nada menos)</strong>. Informe a data e o horário em que deseja iniciar o serviço:
+                </p>
+
+                <!-- Campos Interativos de Data e Horário de Início -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left mb-5">
+                    <div>
+                        <label for="eventDate" class="block text-xs font-bold uppercase tracking-wider text-[#00bcd4] mb-2">
+                            Data do Evento
+                        </label>
+                        <input type="date" id="eventDate"
+                               class="w-full px-4 py-3.5 rounded-xl bg-[#0a192f] border border-white/15 text-white focus:outline-none focus:border-[#00bcd4] transition-colors">
+                    </div>
+
+                    <div>
+                        <label for="startTime" class="block text-xs font-bold uppercase tracking-wider text-[#00bcd4] mb-2">
+                            Horário de Início do Bar
+                        </label>
+                        <input type="time" id="startTime" value="20:00"
+                               class="w-full px-4 py-3.5 rounded-xl bg-[#0a192f] border border-white/15 text-white focus:outline-none focus:border-[#00bcd4] transition-colors">
+                    </div>
+                </div>
+
+                <!-- Aviso amigável na tela caso falte data ou horário -->
+                <div id="validationFeedback" class="hidden mb-5 px-4 py-3 rounded-xl bg-[#d4af37]/15 border border-[#d4af37]/50 text-[#d4af37] text-xs sm:text-sm font-medium">
+                    Dica: preencha a data do evento acima para já enviá-la na mensagem (o WhatsApp abrirá normalmente mesmo assim!).
+                </div>
+
+                <!-- Painel Automático das 4 Horas Fixas -->
+                <div class="bg-[#0a192f]/90 border border-[#00bcd4]/35 rounded-2xl p-5 mb-7">
+                    <p class="text-xs font-bold uppercase tracking-widest text-[#d4af37] mb-1">
+                        Período Fixo Calculado (+4 Horas Exatas)
+                    </p>
+                    <p id="schedulePreview" class="font-heading text-xl sm:text-2xl font-bold text-white">
+                        Das <span class="text-[#00bcd4]">20:00</span> às <span class="text-[#00bcd4]">00:00</span>
+                    </p>
+                    <p id="datePreview" class="text-xs text-[#ccd6f6] mt-1">
+                        Duração fixa garantida de 4 horas corridas de serviço de barman.
+                    </p>
+                </div>
+
+                <!-- Botões Reais (Tag <a> + Botão Copiar Mensagem) -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a id="whatsappLink"
+                       href="https://api.whatsapp.com/send?phone=5591981036649&text=Ol%C3%A1%20Vitrine%20de%20Drinks!%20Gostaria%20de%20confirmar%20disponibilidade%20para%20um%20evento%20de%204%20horas%20fixas%2C%20das%2020%3A00%20%C3%A0s%2000%3A00."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="cta-button w-full sm:w-auto px-8 py-4 rounded-full font-bold text-sm sm:text-base uppercase tracking-wider inline-flex items-center justify-center gap-3 shadow-xl">
+                        <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.511-5.26c0-5.459 4.441-9.899 9.903-9.899 2.646 0 5.134 1.031 7.002 2.901a9.847 9.847 0 012.898 6.996c-.003 5.46-4.443 9.901-9.898 9.901m8.442-14.646a8.11 8.11 0 00-2.395-5.736 8.105 8.105 0 00-5.734-2.395c-6.338 0-11.496 5.159-11.496 11.498 0 2.035.53 4.027 1.538 5.774L2.234 22.05l5.766-1.512a11.468 11.468 0 005.491 1.398h.005c6.337 0 11.496-5.159 11.496-11.496a8.105 8.105 0 00-2.397-5.735"/></svg>
+                        <span>Confirmar Horário no WhatsApp</span>
+                    </a>
+
+                    <button type="button" id="copyMsgBtn"
+                            class="w-full sm:w-auto px-6 py-4 rounded-full font-semibold text-sm border border-white/20 text-[#ccd6f6] hover:border-[#00bcd4] hover:text-white transition-all cursor-pointer">
+                        Copiar Mensagem
+                    </button>
+                </div>
+
+                <!-- Feedback visual ao copiar mensagem -->
+                <p id="copyFeedback" class="hidden mt-4 text-xs sm:text-sm font-semibold text-[#00bcd4]">
+                    Mensagem copiada! Agora é só colar no WhatsApp (91) 98103-6649.
+                </p>
+
+                <p class="mt-5 text-xs text-[#ccd6f6]/75">
+                    WhatsApp direto do barman: <strong class="text-white">(91) 98103-6649</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-[#0a192f] py-10 px-5 text-center border-t border-white/10 text-sm text-[#ccd6f6]">
+        <p>&copy; 2026 Vitrine de Drinks &bull; Atendimento exclusivo de 4 horas fixas de evento.</p>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP (LINK REAL) -->
+    <a id="floatingWhatsappLink"
+       href="https://api.whatsapp.com/send?phone=5591981036649&text=Ol%C3%A1%20Vitrine%20de%20Drinks!%20Gostaria%20de%20saber%20mais%20sobre%20o%20atendimento%20exclusivo%20de%204%20horas%20fixas%20de%20evento."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Falar no WhatsApp"
+       class="fixed bottom-6 right-6 z-50 bg-[#25d366] text-white w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform">
+        <svg class="w-7 h-7 sm:w-8 sm:h-8 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.297-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.511-5.26c0-5.459 4.441-9.899 9.903-9.899 2.646 0 5.134 1.031 7.002 2.901a9.847 9.847 0 012.898 6.996c-.003 5.46-4.443 9.901-9.898 9.901m8.442-14.646a8.11 8.11 0 00-2.395-5.736 8.105 8.105 0 00-5.734-2.395c-6.338 0-11.496 5.159-11.496 11.498 0 2.035.53 4.027 1.538 5.774L2.234 22.05l5.766-1.512a11.468 11.468 0 005.491 1.398h.005c6.337 0 11.496-5.159 11.496-11.496a8.105 8.105 0 00-2.397-5.735"/></svg>
+    </a>
+
+    <script>
+        const WHATSAPP_NUMBER = "5591981036649";
+
+        const eventDateInput = document.getElementById('eventDate');
+        const startTimeInput = document.getElementById('startTime');
+        const schedulePreview = document.getElementById('schedulePreview');
+        const datePreview = document.getElementById('datePreview');
+        const whatsappLink = document.getElementById('whatsappLink');
+        const validationFeedback = document.getElementById('validationFeedback');
+        const copyMsgBtn = document.getElementById('copyMsgBtn');
+        const copyFeedback = document.getElementById('copyFeedback');
+
+        // Calcula automaticamente +4 horas fixas a partir do horário de início
+        function calculateEndTime(startStr) {
+            if (!startStr || !startStr.includes(':')) return '00:00';
+            const [hoursStr, minutesStr] = startStr.split(':');
+            const startHours = parseInt(hoursStr, 10);
+            const endHours = (startHours + 4) % 24;
+            return `${String(endHours).padStart(2, '0')}:${minutesStr}`;
+        }
+
+        // Converte data YYYY-MM-DD para DD/MM/AAAA
+        function formatBrazilianDate(dateStr) {
+            if (!dateStr) return '';
+            const [year, month, day] = dateStr.split('-');
+            return `${day}/${month}/${year}`;
+        }
+
+        // Monta o texto da mensagem com base nos campos atuais
+        function buildWhatsappMessage() {
+            const start = startTimeInput.value || '20:00';
+            const end = calculateEndTime(start);
+            const formattedDate = formatBrazilianDate(eventDateInput.value);
+            const datePart = formattedDate ? ` no dia ${formattedDate}` : '';
+            return `Olá Vitrine de Drinks! Gostaria de confirmar disponibilidade para o atendimento exclusivo de 4 horas fixas de evento${datePart}, das ${start} às ${end}.`;
+        }
+
+        // Atualiza visualmente o período e o atributo href real da tag <a>
+        function syncScheduleAndLinks() {
+            const start = startTimeInput.value || '20:00';
+            const end = calculateEndTime(start);
+            const formattedDate = formatBrazilianDate(eventDateInput.value);
+
+            schedulePreview.innerHTML = `Das <span class="text-[#00bcd4]">${start}</span> às <span class="text-[#00bcd4]">${end}</span>`;
+            datePreview.textContent = formattedDate
+                ? `Data selecionada: ${formattedDate} • Duração fixa de 4 horas corridas.`
+                : 'Duração fixa garantida de 4 horas corridas de serviço de barman.';
+
+            if (formattedDate) {
+                validationFeedback.classList.add('hidden');
+            }
+
+            const message = buildWhatsappMessage();
+            whatsappLink.href = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
+        }
+
+        eventDateInput.addEventListener('input', syncScheduleAndLinks);
+        startTimeInput.addEventListener('input', syncScheduleAndLinks);
+
+        // Mostra dica suave na tela se clicar sem preencher a data, sem impedir a abertura do link
+        whatsappLink.addEventListener('click', () => {
+            if (!eventDateInput.value) {
+                validationFeedback.classList.remove('hidden');
+            }
+        });
+
+        // Botão para copiar a mensagem pronta (fallback garantido para ambientes de preview restritos)
+        copyMsgBtn.addEventListener('click', () => {
+            const message = buildWhatsappMessage();
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = message;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            try {
+                document.execCommand('copy');
+                copyFeedback.classList.remove('hidden');
+                setTimeout(() => copyFeedback.classList.add('hidden'), 4500);
+            } catch (err) {
+                copyFeedback.textContent = `Mensagem: "${message}"`;
+                copyFeedback.classList.remove('hidden');
+            }
+            document.body.removeChild(tempTextarea);
+        });
+
+        // Inicializa ao carregar a página
+        syncScheduleAndLinks();
+    </script>
+</body>
+</html>
+```
